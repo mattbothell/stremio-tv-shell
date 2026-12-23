@@ -11,6 +11,7 @@ used as a TV streaming box. Pair it with the TV-mode web UI from the `stremio-tv
 | Loads the **TV-mode web UI** (remote navigation + on-screen keyboard) | `WEB_ENDPOINT` in `src/stremio_app/constants.rs` (override with `--webui-url`) |
 | Named **Stremio TV**, own single-instance pipe and installer id, so it installs next to official Stremio | `constants.rs`, `setup/Stremio.iss` |
 | Installer option: **start when Windows starts** | `setup/Stremio.iss` (`autostart` task) |
+| Streaming server also accepts the TV web UI (`https://mattbothell.github.io`); without this nothing streams. Re-apply after updating `server.js` from upstream | `server.js` (origin check) |
 | Official auto-updater **disabled** (it would replace the fork with official Stremio) | `app.rs` updater thread |
 
 Everything else — add-ons, subtitles (including native ASS through mpv), the streaming server,
