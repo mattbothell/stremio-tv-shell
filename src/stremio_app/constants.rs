@@ -1,12 +1,15 @@
 use std::time::Duration;
 use url::Url;
 
-pub const APP_NAME: &str = "Stremio";
-pub const IPC_PATH: &str = "//./pipe/com.stremio5.";
+pub const APP_NAME: &str = "Stremio TV";
+// Stremio TV: own pipe name so it can be installed next to the official Stremio.
+pub const IPC_PATH: &str = "//./pipe/com.stremiotv.";
 pub const IPC_ATTEMPTS: u32 = 10;
 pub const IPC_RETRY_DELAY: Duration = Duration::from_millis(100);
 pub const DEV_ENDPOINT: &str = "http://127.0.0.1:11470";
-pub const WEB_ENDPOINT: &str = "https://web.stremio.com/";
+// Stremio TV: the TV-mode build of the web UI (remote navigation, on-screen keyboard),
+// published to GitHub Pages from the stremio-tv-web fork. Override with --webui-url.
+pub const WEB_ENDPOINT: &str = "https://mattbothell.github.io/stremio-tv-web/";
 pub const STA_ENDPOINT: &str = "https://staging.strem.io/";
 pub const WINDOW_MIN_WIDTH: i32 = 1000;
 pub const WINDOW_MIN_HEIGHT: i32 = 600;

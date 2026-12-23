@@ -79,6 +79,7 @@ pub struct MainWindow {
     pub no_splash: bool,
     pub dev_tools: bool,
     pub start_hidden: bool,
+    pub start_fullscreen: bool,
     pub autoupdater_endpoint: Option<Url>,
     pub force_update: bool,
     pub release_candidate: bool,
@@ -236,6 +237,15 @@ impl MainWindow {
 
         self.window.set_visible(!self.start_hidden);
         self.tray.tray_show_hide.set_checked(!self.start_hidden);
+        // Stremio TV: open fullscreen like a TV app. Use --windowed (or F11 / the tray) to leave it.
+        if self.start_fullscreen && !self.start_hidden {
+            if let Some(hwnd) = self.window.handle.hwnd() {
+                if let Ok(mut saved_style) = self.saved_window_style.try_borrow_mut() {
+                    saved_style.set_full_screen(hwnd, true);
+                    self.tray.tray_topmost.set_enabled(false);
+                }
+            }
+        }
         if self.no_splash {
             self.splash_screen.hide();
         }
@@ -290,6 +300,12 @@ impl MainWindow {
         let autoupdater_setup_file = self.autoupdater_setup_file.clone();
 
         thread::spawn(move || {
+            // Stremio TV: the official updater would replace this fork with the official Stremio,
+            // so updates only run when an --autoupdater-endpoint for this fork is given.
+            if autoupdater_endpoint.is_none() {
+                for _ in updater_rx.iter() {}
+                return;
+            }
             loop {
                 if let Ok(msg) = updater_rx.recv() {
                     if msg == "check_for_update" {

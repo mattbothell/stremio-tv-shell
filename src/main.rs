@@ -26,6 +26,8 @@ struct Opt {
         help = "Start the app only in system tray and keep the window hidden"
     )]
     start_hidden: bool,
+    #[clap(long, help = "Stremio TV: start in a normal window instead of fullscreen")]
+    windowed: bool,
     #[clap(long, help = "Do not show the splash image")]
     no_splash: bool,
     #[clap(
@@ -114,6 +116,7 @@ fn main() {
         no_splash: opt.no_splash,
         dev_tools: opt.development || opt.dev_tools,
         start_hidden: opt.start_hidden,
+        start_fullscreen: !opt.windowed,
         autoupdater_endpoint: opt.autoupdater_endpoint,
         force_update: opt.force_update,
         release_candidate: opt.release_candidate,

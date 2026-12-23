@@ -1,0 +1,45 @@
+# Stremio TV: builds the Windows installer (StremioTVSetup-*.exe) on GitHub's Windows runners.
+# Run it from the Actions tab ("Run workflow"), or push a tag like tv-v1.0.0 to also make a release.
+name: Stremio TV installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "tv-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+      - name: Rust toolchain
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          target: x86_64-pc-windows-msvc
+      - name: Unpack libmpv
+        shell: pwsh
+        run: Expand-Archive -Path libmpv-2_x64.zip -DestinationPath . -Force
+      - name: Build shell
+        run: cargo build --release --target x86_64-pc-windows-msvc
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+      - name: Build installer (unsigned)
+        shell: pwsh
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "setup\Stremio.iss"'
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: StremioTVSetup
+          path: StremioTVSetup-*.exe
+          if-no-files-found: error
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/tv-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: StremioTVSetup-*.exe
+          prerelease: true
