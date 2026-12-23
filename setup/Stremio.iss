@@ -156,7 +156,9 @@ finnish.RemoveDataFolder=Poistetaanko kaikki tiedot ja asetukset?
 french.RemoveDataFolder=Supprimer toutes les données et la configuration ?
 german.RemoveDataFolder=Alle Daten und Konfiguration entfernen?
 hebrew.RemoveDataFolder=Remove all data and configuration?
+#if FileExists(AddBackslash(CompilerPath) + "Languages\Icelandic.isl")
 icelandic.RemoveDataFolder=Fjarlægja öll gögn og stillingar?
+#endif
 italian.RemoveDataFolder=Rimuovere tutti i dati e la configurazione?
 japanese.RemoveDataFolder=すべてのデータと構成を削除しますか?
 norwegian.RemoveDataFolder=Vil du fjerne all data og konfigurasjon?
