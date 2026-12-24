@@ -7,6 +7,11 @@
 #define MyAppVersion() GetVersionComponents(MyAppExeLocation, Local[0], Local[1], Local[2], Local[3]), \
   Str(Local[0]) + "." + Str(Local[1]) + "." + Str(Local[2])
 
+; The TV release number (from the tv-v* tag); without it, the version of the shell itself.
+#ifndef TvVersion
+  #define TvVersion MyAppVersion
+#endif
+
 #define MyAppPublisher "Stremio TV (community fork of Stremio by Smart Code OOD)"
 #define MyAppCopyright "Copyright © " + GetDateTimeString('yyyy', '', '') + " " + MyAppPublisher
 #define MyAppURL "https://github.com/mattbothell/stremio-tv-shell"
@@ -20,7 +25,7 @@
 ; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
 AppId={{6E1B7C2A-4F3D-4B8E-9A61-2C5D8E0F7A93}
 AppName={#MyAppName}
-AppVersion={#MyAppVersion}
+AppVersion={#TvVersion}
 AppPublisher={#MyAppPublisher}
 AppCopyright={#MyAppCopyright} 
 AppPublisherURL={#MyAppURL}
@@ -35,7 +40,7 @@ DisableDirPage=yes
 DisableProgramGroupPage=yes
 ; DisableFinishedPage=yes
 ChangesAssociations=yes
-OutputBaseFilename=StremioTVSetup-v{#MyAppVersion}_x64
+OutputBaseFilename=StremioTVSetup-v{#TvVersion}_x64
 OutputDir=..
 Compression=lzma
 SolidCompression=yes

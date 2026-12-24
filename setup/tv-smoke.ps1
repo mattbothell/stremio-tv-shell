@@ -23,6 +23,13 @@ Need ((curl.exe -s -o NUL -m 10 -w "%{http_code}" -H "Origin: https://mattbothel
 Key '{ESC}'; Shot 'a2-back-closes-popup'
 Key '{RIGHT}'; Key '{RIGHT}'; Key '{DOWN}'; Shot 'a3-arrows'
 Stop
+"== settings: right from the sidebar, and the keyboard layout"
+Start-Process $exe -ArgumentList "--webui-url=$base#/settings/interface"
+Start-Sleep 12; Key '{ESC}'; Shot 'd1-settings'
+Key '{LEFT}'; Key '{LEFT}'; Key '{LEFT}'; Shot 'd2-sidebar'
+Key '{RIGHT}'; Shot 'd3-settings-menu'; Key '{RIGHT}'; Shot 'd4-settings-page'
+Key '{DOWN}'; Key '{DOWN}'; Key '{ENTER}'; Shot 'd5-keyboard-layout'
+Stop
 "== player"
 Start-Process $exe -ArgumentList "--webui-url=$base#/player/eAEBhQB6%2F3sidXJsIjoiaHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29tL2lldGYtd2ctY2VsbGFyL21hdHJvc2thLXRlc3QtZmlsZXMvbWFzdGVyL3Rlc3RfZmlsZXMvdGVzdDUubWt2IiwibmFtZSI6IiIsImRlc2NyaXB0aW9uIjoiIn3lNzAY"
 Start-Sleep 12; Info; Shot 'b1-player'; Start-Sleep 3; Shot 'b2-player-3s-later'
@@ -30,6 +37,7 @@ Need ((Get-FileHash out\b1-player.png).Hash -ne (Get-FileHash out\b2-player-3s-l
 Key '{ENTER}'; Shot 'b3-ok-paused'; Start-Sleep 3; Shot 'b4-still-paused'
 Key '{DOWN}'; Shot 'b5-controls'
 Key '{RIGHT}{RIGHT}{RIGHT}{RIGHT}{RIGHT}'; Shot 'b6-right5'
+Key '{ENTER}'; Shot 'b7-ok-opens-menu'; Key '{DOWN}'; Shot 'b8-menu-down'; Key '{ESC}'; Shot 'b9-back-closes-menu'
 Stop
 "== search"
 Start-Process $exe -ArgumentList "--webui-url=$base#/search"

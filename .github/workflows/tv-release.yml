@@ -30,7 +30,11 @@ jobs:
         run: choco install innosetup --no-progress -y
       - name: Build installer (unsigned)
         shell: pwsh
-        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "setup\Stremio.iss"'
+        run: |
+          $options = @()
+          if ($env:GITHUB_REF -match '^refs/tags/tv-v(\d+(\.\d+)*)$') { $options += "/DTvVersion=$($Matches[1])" }
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" @options "setup\Stremio.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
       - name: Upload installer
         uses: actions/upload-artifact@v7
         with:
